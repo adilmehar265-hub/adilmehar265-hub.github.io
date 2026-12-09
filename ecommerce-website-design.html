@@ -418,7 +418,20 @@
         <a href="index.html#pricing" class="hover:text-amber-600 transition-colors">Pricing</a>
         <a href="index.html#contact" class="hover:text-amber-600 transition-colors">Contact</a>
       </nav>
-      <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-float px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-all duration-300">WhatsApp</a>
+      <div class="flex items-center gap-3">
+        <a href="index.html#cv" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">My CV</a>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-white/15 text-stone-900 hover:border-amber-400" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-[#f6f4ef] px-6 py-4 space-y-3 text-sm text-stone-700">
+      <a href="index.html" class="block hover:text-amber-600 mobile-link">Home</a>
+      <a href="ecommerce-website-design.html" class="block hover:text-amber-600 mobile-link">Ecommerce</a>
+      <a href="index.html#pricing" class="block hover:text-amber-600 mobile-link">Pricing</a>
+      <a href="index.html#contact" class="block hover:text-amber-600 mobile-link">Contact</a>
     </div>
   </header>
 
@@ -719,6 +732,16 @@
         el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
       });
     });
+  </script>
+  <script>
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    if (mobileMenu && mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      mobileMenu.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
   </script>
 </body>
 </html>

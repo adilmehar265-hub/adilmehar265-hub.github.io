@@ -2189,6 +2189,7 @@
     // 9. CV Modal & Print
     const cvModal = document.getElementById('cvModal');
     document.getElementById('openCvBtn').addEventListener('click', () => cvModal.classList.remove('hidden'));
+    if (location.hash === '#cv') cvModal.classList.remove('hidden');
     document.getElementById('closeCvModal').addEventListener('click', () => cvModal.classList.add('hidden'));
     cvModal.addEventListener('click', (e) => { if (e.target === cvModal) cvModal.classList.add('hidden'); });
     document.getElementById('printCvBtn').addEventListener('click', () => {
