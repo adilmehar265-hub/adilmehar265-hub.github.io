@@ -374,6 +374,28 @@
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-track { background: #f6f4ef; }
     ::-webkit-scrollbar-thumb { background: #d6ccc0; border-radius: 4px; }
+      @media print {
+          @page { size: letter; margin: 0.4in; }
+          header, main, #projectModal, #preloader, .static-bg-layer { display: none !important; }
+          body { background: #ffffff !important; color: #111827 !important; }
+          #cvModal {
+            position: static !important;
+            background: #ffffff !important;
+            padding: 0 !important;
+            display: block !important;
+          }
+          #cvPrintableSheet {
+            max-height: none !important;
+            overflow: visible !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            background: #ffffff !important;
+            color: #111827 !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+          }
+          #closeCvModal, #printCvBtn, #cvDownloadStatus { display: none !important; }
   </style>
   <script type="application/ld+json">
   {
@@ -419,7 +441,7 @@
         <a href="index.html#contact" class="hover:text-amber-600 transition-colors">Contact</a>
       </nav>
       <div class="flex items-center gap-3">
-        <a href="index.html#cv" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">My CV</a>
+        <button id="openCvBtn" type="button" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">My CV</button>
         <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg border border-white/15 text-stone-900 hover:border-amber-400" aria-label="Toggle Menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -731,6 +753,169 @@
       el.addEventListener('mouseleave', () => {
         el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
       });
+    });
+  </script>
+  <!-- COMPLETE ATS-FRIENDLY PRINTABLE CV MODAL -->
+    <div id="cvModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div id="cvPrintableSheet" class="bg-white text-slate-900 rounded-2xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-7 sm:p-10 space-y-6 relative shadow-2xl">
+        <div class="flex items-start justify-between gap-4 border-b-2 border-slate-900 pb-4">
+          <div>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-slate-950 uppercase">Adil Mehar</h2>
+            <p class="text-sm font-semibold text-amber-700 mt-0.5">Web Developer &amp; WooCommerce Specialist</p>
+            <p class="text-xs text-slate-600 mt-1.5">
+              Sambrial, Punjab, Pakistan &bull; adilmehar265@gmail.com &bull; WhatsApp: 03485814250 &bull; IG: @adilmehar99 &bull; FB: @adilmehar78
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="printCvBtn" type="button" class="px-4 py-2 rounded-lg bg-stone-950 text-white text-xs font-bold hover:bg-amber-700 transition-colors">
+              Download / Print PDF
+            </button>
+            <button id="closeCvModal" type="button" class="p-1.5 text-slate-500 hover:text-slate-950 text-2xl leading-none" aria-label="Close">&times;</button>
+          </div>
+        </div>
+  
+        <!-- ATS Summary -->
+        <section class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Professional Summary</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Results-driven Web Developer and WooCommerce Specialist with 3+ years of experience designing, building, and optimizing high-converting e-commerce stores, healthcare clinic booking platforms, ISP portals, and custom interactive websites. Proven track record of delivering 40+ responsive web projects with fast Core Web Vitals, clean UI/UX, and reliable payment/checkout integrations.
+          </p>
+        </section>
+  
+        <!-- ATS Core Skills -->
+        <section class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Technical Skills &amp; Core Competencies</h3>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong>E-Commerce &amp; CMS:</strong> WooCommerce, WordPress, Elementor Pro, Variable Product Architecture, COD &amp; Online Payment Gateways<br/>
+            <strong>Front-End Development:</strong> HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), Responsive UI Design, Scroll &amp; Hover Animations<br/>
+            <strong>Performance &amp; Optimization:</strong> Core Web Vitals, Page Speed Optimization, On-Page SEO, Cross-Browser Compatibility
+          </p>
+        </section>
+  
+        <!-- ATS Experience -->
+        <section class="space-y-2">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Professional Experience</h3>
+          <div>
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-950">
+              <span>Web Developer &amp; WooCommerce Specialist — Freelance / Independent</span>
+              <span class="font-mono text-slate-600">2023 – Present</span>
+            </div>
+            <ul class="mt-1.5 space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+              <li>Delivered 40+ custom websites and WooCommerce storefronts for retail, healthcare, ISP, and logistics clients.</li>
+              <li>Engineered mobile-first product filtering, cart optimization, and Cash on Delivery (COD) checkout flows to increase order conversions.</li>
+              <li>Built custom appointment scheduling and package comparison portals improving customer lead capture and usability.</li>
+              <li>Optimized site performance, caching, and on-page SEO to achieve sub-2-second load times across desktop and mobile.</li>
+            </ul>
+          </div>
+        </section>
+  
+        <p id="cvDownloadStatus" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-2 rounded-lg"></p>
+        <!-- ATS Featured Projects -->
+        <section class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1">Selected Projects</h3>
+          <ul class="space-y-1 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+            <li><strong>ShoeHub:</strong> Full-featured WooCommerce footwear store with attribute filters, quick-view cards, and streamlined mobile checkout.</li>
+            <li><strong>Happy Dental:</strong> Dental clinic website with treatment showcases, specialist profiles, and online patient appointment booking.</li>
+            <li><strong>Prime Internet:</strong> Internet Service Provider (ISP) portal featuring fiber package comparisons and coverage request workflows.</li>
+            <li><strong>Fex Logistics:</strong> Courier and logistics platform with shipment tracking UI, rate overview, and pickup scheduling.</li>
+            <li><strong>Physio Point:</strong> Physiotherapy and rehabilitation clinic website with therapy guides and online consultation booking.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  <script>
+// 9. CV Modal & Print
+    const cvModal = document.getElementById('cvModal');
+    document.getElementById('openCvBtn').addEventListener('click', () => cvModal.classList.remove('hidden'));
+    document.getElementById('closeCvModal').addEventListener('click', () => cvModal.classList.add('hidden'));
+    cvModal.addEventListener('click', (e) => { if (e.target === cvModal) cvModal.classList.add('hidden'); });
+    document.getElementById('printCvBtn').addEventListener('click', () => {
+      function escPdf(str) {
+        return str.replace(/\\/g, '\\\\').replace(/\(/g, '\\(').replace(/\)/g, '\\)');
+      }
+      const ops = [];
+      function addText(text, x, y, size, bold) {
+        ops.push(`BT ${bold ? '/F2' : '/F1'} ${size} Tf 1 0 0 1 ${x} ${y} Tm (${escPdf(text)}) Tj ET`);
+      }
+      function addLine(y, lw = 0.6) {
+        ops.push(`${lw} w 48 ${y} m 564 ${y} l S`);
+      }
+
+      // Header
+      addText('ADIL MEHAR', 48, 746, 20, true);
+      addText('Web Developer & WooCommerce Specialist', 48, 728, 11, true);
+      addText('Sambrial, Punjab, Pakistan  |  adilmehar265@gmail.com  |  WhatsApp: 03485814250', 48, 712, 9, false);
+      addText('Instagram: @adilmehar99  |  Facebook: @adilmehar78', 48, 699, 9, false);
+      addLine(690, 1.2);
+
+      // Summary
+      addText('PROFESSIONAL SUMMARY', 48, 668, 10.5, true);
+      addLine(663, 0.5);
+      addText('Results-driven Web Developer and WooCommerce Specialist with 3+ years of experience designing,', 48, 648, 9.5, false);
+      addText('building, and optimizing 40+ high-converting e-commerce stores, healthcare clinic booking platforms,', 48, 635, 9.5, false);
+      addText('ISP portals, and custom interactive websites focused on speed, contrast, and conversions.', 48, 622, 9.5, false);
+
+      // Technical Skills
+      addText('TECHNICAL SKILLS & CORE COMPETENCIES', 48, 594, 10.5, true);
+      addLine(589, 0.5);
+      addText('E-Commerce & CMS:  WooCommerce, WordPress, Elementor Pro, Variable Products, COD & Gateways', 48, 574, 9.5, false);
+      addText('Front-End Dev:     HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), Responsive UI & Motion', 48, 560, 9.5, false);
+      addText('Performance:       Core Web Vitals, Page Speed Optimization, On-Page SEO, Cross-Browser UX', 48, 546, 9.5, false);
+
+      // Experience
+      addText('PROFESSIONAL EXPERIENCE', 48, 518, 10.5, true);
+      addLine(513, 0.5);
+      addText('Web Developer & WooCommerce Specialist — Freelance / Independent', 48, 498, 10, true);
+      addText('2023 - Present', 492, 498, 9.5, false);
+      addText('- Delivered 40+ custom websites and WooCommerce storefronts across retail, healthcare, and ISP sectors.', 48, 482, 9.5, false);
+      addText('- Engineered mobile-first product filtering, cart optimization, and Cash on Delivery checkout flows.', 48, 468, 9.5, false);
+      addText('- Built custom clinic appointment booking and ISP package comparison portals improving lead capture.', 48, 454, 9.5, false);
+      addText('- Tuned caching, asset compression, and Core Web Vitals for consistent sub-2-second page loads.', 48, 440, 9.5, false);
+
+      // Projects
+      addText('SELECTED PROJECTS', 48, 412, 10.5, true);
+      addLine(407, 0.5);
+      addText('- ShoeHub: Full-featured WooCommerce footwear store with size/color filters and mobile checkout.', 48, 392, 9.5, false);
+      addText('- Happy Dental: Dental clinic website with treatment showcases and online appointment booking.', 48, 377, 9.5, false);
+      addText('- Prime Internet: ISP portal featuring fiber package comparisons and coverage request workflows.', 48, 362, 9.5, false);
+      addText('- Fex Logistics: Courier and logistics platform with shipment tracking UI and pickup scheduling.', 48, 347, 9.5, false);
+      addText('- Physio Point: Physiotherapy clinic site with therapy guides and online patient booking.', 48, 332, 9.5, false);
+
+      const stream = ops.join('\n') + '\n';
+      const objs = [
+        '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+        '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+        '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>\nendobj\n',
+        `4 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`,
+        '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+        '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n'
+      ];
+
+      let pdf = '%PDF-1.4\n';
+      const offsets = [0];
+      objs.forEach(o => { offsets.push(pdf.length); pdf += o; });
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i <= objs.length; i++) {
+        pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+      }
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      const blob = new Blob([pdf], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Adil_Mehar_ATS_CV.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      const st = document.getElementById('cvDownloadStatus');
+      if (st) {
+        st.textContent = 'Single-page ATS CV downloaded (Adil_Mehar_ATS_CV.pdf)!';
+        st.classList.remove('hidden');
+      }
     });
   </script>
   <script>
