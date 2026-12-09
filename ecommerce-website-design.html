@@ -38,6 +38,10 @@
     .btn-primary:hover { transform: translateY(-3px) scale(1.03); background: #fbbf24; }
     .btn-dark { display: inline-flex; align-items: center; gap: 8px; background: #1c1917; color: #ffffff; font-weight: 600; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; transition: transform 0.3s ease, background-color 0.3s ease; }
     .btn-dark:hover { transform: translateY(-3px) scale(1.03); background: #d97706; }
+    @keyframes btnFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    .btn-primary, .btn-dark { animation: btnFloat 3.2s ease-in-out infinite; }
+    .btn-dark { animation-delay: 0.7s; }
+    .btn-float { animation: btnFloat 3.2s ease-in-out infinite; animation-delay: 0.3s; }
     .reveal { opacity: 0; transform: translateY(48px) scale(0.98); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
     .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
     .interactive-card { background: linear-gradient(160deg, #ffffff 0%, #faf7f2 100%); box-shadow: 0 14px 35px rgba(24,24,27,0.08); border-radius: 20px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
@@ -95,7 +99,7 @@
         <a href="index.html#pricing" class="hover:text-amber-600 transition-colors">Pricing</a>
         <a href="index.html#contact" class="hover:text-amber-600 transition-colors">Contact</a>
       </nav>
-      <a href="https://wa.me/923485814250" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">WhatsApp</a>
+      <a href="https://wa.me/923485814250" target="_blank" rel="noopener" class="btn-float px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">WhatsApp</a>
     </div>
   </header>
 
@@ -104,7 +108,7 @@
     <!-- HERO -->
     <section class="hero-card p-7 sm:p-12 lg:p-14 mt-6">
       <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-amber-600 font-semibold">Ecommerce Website Design</p>
-      <h1 class="hero-float-text font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-4">Ecommerce Website Design That Turns Visitors Into <span class="text-amber-600">Buyers</span></h1>
+      <h1 class="hero-float-text font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-4">Get an Online Store That Brings You More <span class="text-amber-600">Sales</span> Every Day</h1>
       <p class="mt-5 text-base sm:text-lg text-stone-600 max-w-2xl">Fast WooCommerce stores with smart product filters, a smooth mobile checkout and payment options your customers trust — designed to sell, not just to look good.</p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a href="index.html#contact" class="btn-primary">Get a Quote</a>
