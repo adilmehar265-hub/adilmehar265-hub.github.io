@@ -396,6 +396,12 @@
             padding: 0 !important;
           }
           #closeCvModal, #printCvBtn, #cvDownloadStatus { display: none !important; }
+
+    /* Large spotlight panels (Speed & CTA) */
+    .spot-panel { position: relative; overflow: hidden; transform-style: preserve-3d; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); --mx: 50%; --my: 50%; }
+    .spot-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(340px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.17), transparent 70%); transition: opacity 0.3s ease; z-index: 0; }
+    .spot-panel:hover::before { opacity: 1; }
+    .spot-panel > * { position: relative; z-index: 1; }
   </style>
 
   <script type="application/ld+json">
@@ -513,23 +519,36 @@
       </div>
     </section>
 
-    <!-- COMPARISON (replaces Recent Work) -->
+    <!-- COMPARISON: two 3D cards (replaces Recent Work) -->
     <section class="py-10">
       <div class="text-center max-w-2xl mx-auto reveal">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Ready-Made Theme vs Custom Code</h2>
         <p class="text-stone-600 mt-3">See the difference for yourself before you decide.</p>
       </div>
-      <div class="bg-white rounded-[2rem] border border-stone-200/70 shadow-sm mt-10 overflow-hidden reveal">
-        <div class="grid grid-cols-3 bg-stone-100 font-display font-bold text-stone-900 text-sm sm:text-base">
-          <div class="p-4 sm:p-5"></div>
-          <div class="p-4 sm:p-5">Ready-Made Theme</div>
-          <div class="p-4 sm:p-5 text-amber-700">Custom Code by Adil</div>
-        </div>
-        <div class="grid grid-cols-3 border-t border-stone-200/70 text-sm sm:text-base"><div class="p-4 sm:p-5 font-semibold text-stone-900">Design</div><div class="p-4 sm:p-5 text-stone-600">The same look thousands of sites use</div><div class="p-4 sm:p-5 text-stone-800">Designed only for your business</div></div>
-        <div class="grid grid-cols-3 border-t border-stone-200/70 text-sm sm:text-base"><div class="p-4 sm:p-5 font-semibold text-stone-900">Speed</div><div class="p-4 sm:p-5 text-stone-600">Heavy code and many plugins</div><div class="p-4 sm:p-5 text-stone-800">Light, clean code — fast by default</div></div>
-        <div class="grid grid-cols-3 border-t border-stone-200/70 text-sm sm:text-base"><div class="p-4 sm:p-5 font-semibold text-stone-900">Animations</div><div class="p-4 sm:p-5 text-stone-600">Basic, or none at all</div><div class="p-4 sm:p-5 text-stone-800">Fluid, interactive and memorable</div></div>
-        <div class="grid grid-cols-3 border-t border-stone-200/70 text-sm sm:text-base"><div class="p-4 sm:p-5 font-semibold text-stone-900">Google Readiness</div><div class="p-4 sm:p-5 text-stone-600">Messy structure under the hood</div><div class="p-4 sm:p-5 text-stone-800">Clean structure Google understands</div></div>
-        <div class="grid grid-cols-3 border-t border-stone-200/70 text-sm sm:text-base"><div class="p-4 sm:p-5 font-semibold text-stone-900">Future Changes</div><div class="p-4 sm:p-5 text-stone-600">Limited to what the theme allows</div><div class="p-4 sm:p-5 text-stone-800">Flexible — grows with your business</div></div>
+      <div class="grid md:grid-cols-2 gap-5 mt-10 items-stretch">
+        <div class="cap-float-wrap"><div class="tilt-card p-7 sm:p-9" style="background: linear-gradient(155deg, #f5f5f4 0%, #e7e5e4 100%);"><div class="tilt-depth">
+          <h3 class="font-display font-bold text-2xl text-stone-500">Ready-Made Theme</h3>
+          <p class="text-stone-500 text-sm mt-2">The shortcut that costs you later.</p>
+          <ul class="mt-6 space-y-3.5 text-stone-600 text-sm sm:text-base">
+            <li class="flex gap-3"><span class="text-stone-400 font-bold">&#10005;</span><span><strong class="text-stone-700">Design:</strong> the same look thousands of other sites already use</span></li>
+            <li class="flex gap-3"><span class="text-stone-400 font-bold">&#10005;</span><span><strong class="text-stone-700">Speed:</strong> heavy code and a pile of plugins slowing every page</span></li>
+            <li class="flex gap-3"><span class="text-stone-400 font-bold">&#10005;</span><span><strong class="text-stone-700">Animations:</strong> basic, stiff — or none at all</span></li>
+            <li class="flex gap-3"><span class="text-stone-400 font-bold">&#10005;</span><span><strong class="text-stone-700">Google readiness:</strong> messy structure under the hood</span></li>
+            <li class="flex gap-3"><span class="text-stone-400 font-bold">&#10005;</span><span><strong class="text-stone-700">Future changes:</strong> limited to whatever the theme allows</span></li>
+          </ul>
+        </div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-7 sm:p-9" style="background: linear-gradient(155deg, #fffbeb 0%, #fde9bd 100%);"><div class="tilt-depth">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wide">The Smarter Choice</span>
+          <h3 class="font-display font-bold text-2xl text-stone-900 mt-3">Custom Code by Adil</h3>
+          <p class="text-stone-600 text-sm mt-2">Built once, built right — only for you.</p>
+          <ul class="mt-6 space-y-3.5 text-stone-800 text-sm sm:text-base">
+            <li class="flex gap-3"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Design:</strong> made only for your business — nobody else has it</span></li>
+            <li class="flex gap-3"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Speed:</strong> light, clean code that loads fast by default</span></li>
+            <li class="flex gap-3"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Animations:</strong> fluid, interactive and memorable</span></li>
+            <li class="flex gap-3"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Google readiness:</strong> clean structure search engines understand</span></li>
+            <li class="flex gap-3"><span class="text-amber-600 font-bold">&#10003;</span><span><strong>Future changes:</strong> flexible — grows with your business</span></li>
+          </ul>
+        </div></div></div>
       </div>
     </section>
 
@@ -549,7 +568,7 @@
 
     <!-- SPEED & SEO (replaces FAQ) -->
     <section class="py-10">
-      <div class="bg-white rounded-[2rem] border border-stone-200/70 shadow-sm px-7 py-12 sm:p-14 reveal">
+      <div class="cap-float-wrap"><div class="spot-panel bg-white rounded-[2rem] border border-stone-200/70 shadow-sm px-7 py-12 sm:p-14 reveal">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 text-center">Built Fast. Built to Be Found.</h2>
         <p class="text-stone-600 text-center max-w-2xl mx-auto mt-3">A beautiful website is only half the job. Yours is also built so Google can find it and visitors never wait for it.</p>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10 text-center">
@@ -559,6 +578,7 @@
           <div><div class="font-display text-3xl font-bold text-amber-600">Clean Structure</div><p class="text-stone-600 text-sm mt-2">Semantic, organised code that search engines understand</p></div>
         </div>
       </div>
+    </div>
     </section>
 
     <!-- PRICING (synced with homepage) -->
@@ -592,12 +612,14 @@
 
     <!-- FINAL CTA -->
     <section class="py-10">
-      <div class="bg-gradient-to-br from-amber-500 to-amber-600 rounded-[2rem] px-7 py-12 sm:p-14 text-center reveal">
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-950">Ready for a Website That Is Truly Yours?</h2>
-        <p class="text-stone-900/80 max-w-xl mx-auto mt-3">Tell me about your project today — you will get a clear quote, an honest timeline, and a website nobody else has.</p>
-        <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
-          <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-dark px-7 py-3 rounded-full font-semibold text-sm">Chat on WhatsApp</a>
-          <a href="index.html#contact" class="px-7 py-3 rounded-full font-semibold text-sm bg-white text-stone-900 hover:bg-stone-100 transition-colors">Contact Me</a>
+      <div class="cap-float-wrap">
+        <div class="spot-panel rounded-[2rem] px-7 py-12 sm:p-14 text-center reveal" style="background: linear-gradient(135deg, #1c1917 0%, #292524 55%, #45300d 135%); box-shadow: 0 28px 70px rgba(24, 24, 27, 0.28);">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready for a Website That Is <span class="text-amber-400">Truly Yours?</span></h2>
+          <p class="text-stone-300 max-w-xl mx-auto mt-3">Tell me about your project today — you will get a clear quote, an honest timeline, and a website nobody else has.</p>
+          <div class="flex flex-wrap items-center justify-center gap-4 mt-8">
+            <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-primary px-7 py-3 rounded-full font-semibold text-sm">Chat on WhatsApp</a>
+            <a href="index.html#contact" class="btn-float px-7 py-3 rounded-full font-semibold text-sm border border-white/40 text-white hover:bg-white/10 transition-colors">Contact Me</a>
+          </div>
         </div>
       </div>
     </section>
@@ -807,6 +829,22 @@
         heroCard.style.transform = 'perspective(1600px) rotateX(0deg) rotateY(0deg)';
       });
     }
+    // Cursor spotlight + gentle 3D tilt on large panels
+    document.querySelectorAll('.spot-panel').forEach(panel => {
+      panel.addEventListener('mousemove', (e) => {
+        const r = panel.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        panel.style.setProperty('--mx', x + 'px');
+        panel.style.setProperty('--my', y + 'px');
+        const rx = ((y / r.height) - 0.5) * -4;
+        const ry = ((x / r.width) - 0.5) * 4;
+        panel.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      panel.addEventListener('mouseleave', () => {
+        panel.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
     // 3D tilt + cursor spotlight on cards
     document.querySelectorAll('.tilt-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
