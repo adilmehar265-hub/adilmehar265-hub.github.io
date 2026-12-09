@@ -402,6 +402,9 @@
     .spot-panel::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(340px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.17), transparent 70%); transition: opacity 0.3s ease; z-index: 0; }
     .spot-panel:hover::before { opacity: 1; }
     .spot-panel > * { position: relative; z-index: 1; }
+
+    /* Stronger spotlight for light panels */
+    .spot-strong::before { background: radial-gradient(460px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.32), transparent 70%); }
   </style>
 
   <script type="application/ld+json">
@@ -472,7 +475,7 @@
     <!-- HERO (3D card) -->
     <section id="heroSection" class="pt-4 pb-8 hero-stage">
       <div id="heroCardWrap" class="hero-card-wrap">
-        <div id="heroCard" class="hero-card p-7 sm:p-12 lg:p-14" style="background: linear-gradient(135deg, #fbfffb 0%, #e9f6ec 55%, #cfe9d4 100%);">
+        <div id="heroCard" class="hero-card p-7 sm:p-12 lg:p-14">
           <div class="hero-ambient-orb"></div>
           <div class="relative z-10 text-center">
             <span class="hero-anim-1 inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-700 text-xs font-bold tracking-wide uppercase">Website Speed Optimization</span>
@@ -480,12 +483,12 @@
             <p class="hero-anim-3 text-stone-600 text-base sm:text-lg max-w-2xl mx-auto mt-5">Every extra second your website takes to open, visitors quietly leave. I find what is slowing your site down, fix it properly, and bring your load time under 2 seconds.</p>
             <div class="hero-anim-4 flex flex-wrap items-center justify-center gap-4 mt-8">
               <a href="index.html#contact" class="btn-primary px-7 py-3 rounded-full font-semibold text-sm">Get My Free Speed Check</a>
-              <a href="#pricing" class="btn-dark px-7 py-3 rounded-full font-semibold text-sm">See Pricing</a>
+              <a href="#how-it-works" class="btn-dark px-7 py-3 rounded-full font-semibold text-sm">See How It Works</a>
             </div>
             <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 mt-10 text-sm text-stone-500 font-medium">
               <span><strong class="text-stone-900">Under 2s</strong> load-time target</span>
               <span><strong class="text-stone-900">40+</strong> websites delivered</span>
-              <span><strong class="text-stone-900">Rs. 5,000</strong> simple add-on price</span>
+              <span><strong class="text-stone-900">Before &amp; After</strong> report with every job</span>
             </div>
           </div>
         </div>
@@ -495,7 +498,7 @@
     <!-- SIGNS YOUR WEBSITE IS SLOW -->
     <section class="py-10">
       <div class="cap-float-wrap">
-        <div class="spot-panel bg-white rounded-[2rem] border border-stone-200/70 shadow-sm px-7 py-12 sm:p-14 reveal">
+        <div class="spot-panel spot-strong bg-white rounded-[2rem] border border-stone-200/70 shadow-xl px-7 py-12 sm:p-14 reveal">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 text-center">Is Your Website Quietly Losing Visitors?</h2>
           <p class="text-stone-600 text-center max-w-2xl mx-auto mt-3">If any of these sound familiar, speed is the problem — and it is fixable.</p>
           <div class="grid sm:grid-cols-2 gap-5 mt-10">
@@ -540,7 +543,7 @@
     </section>
 
     <!-- HOW IT WORKS: 3 STEPS -->
-    <section class="py-10">
+    <section id="how-it-works" class="py-10">
       <div class="text-center max-w-2xl mx-auto reveal">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">How It Works</h2>
         <p class="text-stone-600 mt-3">Three simple steps — and you see the difference in writing, not just promises.</p>
