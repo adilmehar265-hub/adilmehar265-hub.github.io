@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adilmehar265-hub.github.io/sitemap.xml
