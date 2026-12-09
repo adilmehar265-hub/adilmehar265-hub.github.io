@@ -21,50 +21,356 @@
   <style>
     :root {
       --bg-primary: #f6f4ef;
+      --bg-surface: #ffffff;
       --accent: #d97706;
+      --accent-strong: #b45309;
       --text-main: #18181b;
       --text-body: #292524;
       --text-muted: #57534e;
     }
+
     * { box-sizing: border-box; }
-    body { background-color: var(--bg-primary); color: var(--text-body); font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; }
-    h1, h2, h3, .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
-    .glass-nav { background: rgba(246, 244, 239, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(24,24,27,0.08); }
-    @keyframes heroCardFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
-    .hero-card { animation: heroCardFloat 5.5s ease-in-out infinite; background: linear-gradient(135deg, #ffffff 0%, #f3ede2 58%, #eadfcd 100%); box-shadow: 0 28px 70px rgba(24,24,27,0.12); border-radius: 28px; }
-    @keyframes floatTitle { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Static architectural background matching Homepage */
+    .static-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(217, 119, 6, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 15% 82%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+        #f6f4ef;
+    }
+
+    /* Slim Navbar */
+    .glass-nav {
+      background: rgba(246, 244, 239, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+    }
+
+    /* Hero Card + Spatial 3D Parallax + Kinetic Entrance */
+    .hero-stage { perspective: 1600px; }
+
+    @keyframes heroCardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .hero-card-wrap {
+      position: relative;
+      width: 100%;
+      animation: heroCardFloat 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #f3ede2 58%, #eadfcd 100%);
+      border: none;
+      box-shadow: 0 28px 70px rgba(24, 24, 27, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+      --hx: 75%;
+      --hy: 30%;
+    }
+
+    /* Cursor-reactive warm amber spotlight inside hero */
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(520px circle at var(--hx) var(--hy), rgba(245, 158, 11, 0.14), transparent 65%);
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    /* Subtle kinetic orbital shimmer accent */
+    @keyframes orbitDrift {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-18px, 14px, 0) scale(1.06); }
+    }
+    .hero-ambient-orb {
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 360px;
+      height: 360px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.05) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+      animation: orbitDrift 8s ease-in-out infinite;
+    }
+
+    /* Kinetic entrance choreography */
+    @keyframes heroFadeUp {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero-anim-1 { opacity: 0; animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards; }
+    .hero-anim-2 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s forwards; }
+    .hero-anim-3 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards; }
+    .hero-anim-4 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; }
+    .hero-anim-5 { opacity: 0; animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.48s forwards; }
+
+    /* Animated gradient highlight on "Sales" */
+    @keyframes salesShimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .sales-gradient {
+      background: linear-gradient(90deg, #d97706, #f59e0b, #b45309, #d97706);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: salesShimmer 4.5s ease-in-out infinite;
+    }
+
+
+
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
     .hero-float-text { animation: floatTitle 4.2s ease-in-out infinite; }
-    @keyframes floatBtnA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-    @keyframes floatBtnB { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
-    .btn-primary { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; background: #f59e0b; color: #0f0e0d; font-weight: 700; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; animation: floatBtnA 3.6s ease-in-out infinite; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s ease; }
-    .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%); transform: translateX(-120%); transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); }
-    .btn-primary:hover { animation-play-state: paused; transform: translateY(-5px) scale(1.04); background: #fbbf24; }
+
+    @keyframes floatBtnA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes floatBtnB {
+      0%, 100% { transform: translateY(-3px); }
+      50% { transform: translateY(3px); }
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f59e0b;
+      color: #0f0e0d;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 0.8rem 1.6rem;
+      font-size: 0.875rem;
+      animation: floatBtnA 3.6s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover {
+      animation-play-state: paused;
+      transform: translateY(-5px) scale(1.04);
+      background: #fbbf24;
+    }
     .btn-primary:hover::after { transform: translateX(120%); }
-    .btn-dark { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; background: #1c1917; color: #ffffff; font-weight: 600; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; animation: floatBtnB 4s ease-in-out infinite; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s ease, color 0.3s ease; }
-    .btn-dark:hover { animation-play-state: paused; transform: translateY(-5px) scale(1.04); background: #d97706; color: #ffffff; }
-    .btn-float { animation: floatBtnA 3.6s ease-in-out infinite; }
-    @keyframes capFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
-    .interactive-card { animation: capFloat 4.2s ease-in-out infinite; }
-    .interactive-card:nth-child(2) { animation-delay: 0.45s; }
-    .interactive-card:nth-child(3) { animation-delay: 0.9s; }
-    .interactive-card:nth-child(4) { animation-delay: 1.35s; }
-    .interactive-card:nth-child(5) { animation-delay: 1.8s; }
-    .interactive-card:nth-child(6) { animation-delay: 2.25s; }
-    .interactive-card:hover { animation-play-state: paused; }
-    .cta-float { animation: heroCardFloat 5.5s ease-in-out infinite; }
-    .reveal { opacity: 0; transform: translateY(48px) scale(0.98); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
-    .interactive-card { background: linear-gradient(160deg, #ffffff 0%, #faf7f2 100%); box-shadow: 0 14px 35px rgba(24,24,27,0.08); border-radius: 20px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
-    .interactive-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px rgba(24,24,27,0.14); }
-    .marquee-wrap { overflow: hidden; background: #1a1714; border-radius: 16px; padding: 1.1rem 0; }
-    .marquee-track { display: flex; width: max-content; animation: marqueeScroll 24s linear infinite; }
+
+    .btn-dark {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #1c1917;
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.8rem 1.6rem;
+      font-size: 0.875rem;
+      animation: floatBtnB 4s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+    }
+    .btn-dark:hover {
+      animation-play-state: paused;
+      transform: translateY(-5px) scale(1.04);
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .btn-float {
+      animation: floatBtnA 3.6s ease-in-out infinite;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease;
+    }
+    .btn-float:hover {
+      animation-play-state: paused;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+
+
+    /* Global Fly-Up Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(72px) scale(0.97);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Continuous Floating Wrapper + Multi-Dimensional 3D Tilt Spotlight Cards (Zero Transform Conflict) */
+    @keyframes capFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .cap-float-wrap {
+      animation: capFloat 4.2s ease-in-out infinite;
+    }
+    .cap-float-wrap:nth-child(2) { animation-delay: 0.45s; }
+    .cap-float-wrap:nth-child(3) { animation-delay: 0.9s; }
+    .cap-float-wrap:nth-child(4) { animation-delay: 1.35s; }
+    .cap-float-wrap:nth-child(5) { animation-delay: 1.8s; }
+    .cap-float-wrap:nth-child(6) { animation-delay: 2.25s; }
+    .cap-float-wrap:hover { animation-play-state: paused; }
+
+    .tilt-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f8f4ec 100%);
+      border: none;
+      border-radius: 22px;
+      box-shadow: 0 16px 38px rgba(24, 24, 27, 0.09);
+      transform-style: preserve-3d;
+      perspective: 900px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+      height: 100%;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .tilt-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.16), transparent 70%);
+      transition: opacity 0.3s ease;
+    }
+    .tilt-card:hover::after { opacity: 1; }
+    .tilt-card:hover {
+      background: linear-gradient(155deg, #ffffff 0%, #f2e9da 100%);
+      box-shadow: 0 26px 55px rgba(24, 24, 27, 0.15);
+    }
+    .tilt-depth { transform: translateZ(22px); }
+
+    /* Marquee Strip */
+    .marquee-wrap {
+      overflow: hidden;
+      background: #1a1714;
+      border-radius: 16px;
+      padding: 1.1rem 0;
+      box-shadow: 0 14px 35px rgba(24, 24, 27, 0.14);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
     .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .marquee-item { display: inline-flex; align-items: center; gap: 0.75rem; padding: 0 2rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; color: #e2e8f0; white-space: nowrap; }
-    .marquee-dot { width: 7px; height: 7px; border-radius: 9999px; background: #f59e0b; display: inline-block; }
-    details.faq { background: #ffffff; border-radius: 16px; box-shadow: 0 10px 28px rgba(24,24,27,0.07); padding: 1.1rem 1.4rem; }
-    details.faq summary { cursor: pointer; font-weight: 700; color: var(--text-main); }
-    details.faq p { margin-top: 0.6rem; color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0 2rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #f59e0b;
+      display: inline-block;
+    }
+
+    /* FAQ Cards with subtle float & hover */
+    details.faq {
+      background: linear-gradient(155deg, #ffffff 0%, #faf7f2 100%);
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(24, 24, 27, 0.07);
+      padding: 1.15rem 1.5rem;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+    details.faq:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(24, 24, 27, 0.12);
+    }
+    details.faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    details.faq p {
+      margin-top: 0.6rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Final CTA + 3D Visiting Card Footer */
+    .cta-float {
+      animation: heroCardFloat 5.5s ease-in-out infinite;
+      box-shadow: 0 26px 60px rgba(24, 24, 27, 0.22);
+    }
+    .visiting-card-footer {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(245, 158, 11, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(217, 119, 6, 0.12) 0%, transparent 48%),
+        linear-gradient(135deg, #ffffff 0%, #f5efe4 55%, #ece2d0 100%);
+      border-radius: 26px;
+      padding: 2.25rem;
+      box-shadow: 0 22px 55px rgba(24, 24, 27, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .visiting-footer-link {
+      display: inline-flex;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .visiting-footer-link:hover {
+      transform: translateX(4px);
+      color: #d97706;
+    }
+
     ::-webkit-scrollbar { width: 7px; }
     ::-webkit-scrollbar-track { background: #f6f4ef; }
     ::-webkit-scrollbar-thumb { background: #d6ccc0; border-radius: 4px; }
@@ -96,10 +402,14 @@
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-black">
 
+  <!-- Static Background Layer -->
+  <div class="static-bg-layer" aria-hidden="true"></div>
+
+  <!-- Slim Top Navbar -->
   <header class="glass-nav fixed top-0 left-0 right-0 z-50">
     <div class="w-full px-4 sm:px-8 lg:px-14 xl:px-20 h-16 flex items-center justify-between">
       <a href="index.html" class="font-display text-lg sm:text-xl font-bold tracking-tight text-stone-900 flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
         <span>ADIL <span class="text-amber-600">MEHAR</span></span>
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
@@ -109,30 +419,48 @@
         <a href="index.html#pricing" class="hover:text-amber-600 transition-colors">Pricing</a>
         <a href="index.html#contact" class="hover:text-amber-600 transition-colors">Contact</a>
       </nav>
-      <a href="https://wa.me/923485814250" target="_blank" rel="noopener" class="btn-float px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold border border-amber-400 text-amber-600 hover:bg-amber-400 hover:text-black transition-all duration-300">WhatsApp</a>
+      <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-float px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-500 text-stone-950 hover:bg-amber-400 transition-all duration-300">WhatsApp</a>
     </div>
   </header>
 
-  <main class="relative z-10 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-24 pb-16 max-w-6xl mx-auto">
+  <main class="relative z-10 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-24 pb-12">
 
-    <!-- HERO -->
-    <section class="hero-card p-7 sm:p-12 lg:p-14 mt-6">
-      <p class="text-xs sm:text-sm tracking-[0.25em] uppercase text-amber-600 font-semibold">Ecommerce Website Design</p>
-      <h1 class="hero-float-text font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-4">Get an Online Store That Brings You More <span class="text-amber-600">Sales</span> Every Day</h1>
-      <p class="mt-5 text-base sm:text-lg text-stone-600 max-w-2xl">Fast WooCommerce stores with smart product filters, a smooth mobile checkout and payment options your customers trust — designed to sell, not just to look good.</p>
-      <div class="mt-8 flex flex-wrap gap-4">
-        <a href="index.html#contact" class="btn-primary">Get a Quote</a>
-        <a href="https://wa.me/923485814250" target="_blank" rel="noopener" class="btn-dark">Chat on WhatsApp</a>
-      </div>
-      <div class="mt-10 grid grid-cols-3 gap-4 max-w-xl text-center">
-        <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900">40+</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Websites Delivered</div></div>
-        <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900">3+</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Years Experience</div></div>
-        <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900">100%</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Client Satisfaction</div></div>
+    <!-- HERO CARD (Spatial 3D Parallax + Kinetic Typography + Floating Store Metrics) -->
+    <section id="heroSection" class="pt-4 pb-8 hero-stage">
+      <div id="heroCardWrap" class="hero-card-wrap">
+        <div id="heroCard" class="hero-card p-7 sm:p-12 lg:p-14">
+          <div class="hero-ambient-orb" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <p class="hero-anim-1 text-xs sm:text-sm tracking-[0.25em] uppercase text-amber-600 font-semibold">Ecommerce Website Design</p>
+            <div class="hero-anim-2">
+              <h1 class="hero-float-text font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-4 max-w-4xl">
+                Get an Online Store That Brings You More <span class="sales-gradient">Sales</span> Every Day
+              </h1>
+            </div>
+            <p class="hero-anim-3 mt-5 text-base sm:text-lg text-stone-600 max-w-2xl">
+              Fast WooCommerce stores with smart product filters, a smooth mobile checkout and payment options your customers trust — designed to sell, not just to look good.
+            </p>
+            <div class="hero-anim-4 mt-8 flex flex-wrap gap-4">
+              <a href="index.html#contact" class="btn-primary">
+                <span>Get a Quote</span>
+                <span>&rarr;</span>
+              </a>
+              <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-dark">
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+            <div class="hero-anim-5 mt-10 grid grid-cols-3 gap-4 max-w-xl text-center">
+              <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900"><span class="kpi-counter" data-target="40">0</span>+</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Websites Delivered</div></div>
+              <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900"><span class="kpi-counter" data-target="3">0</span>+</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Years Experience</div></div>
+              <div><div class="font-display text-2xl sm:text-3xl font-bold text-stone-900"><span class="kpi-counter" data-target="100">0</span>%</div><div class="text-xs sm:text-sm text-stone-500 mt-1">Client Satisfaction</div></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- MARQUEE -->
-    <div class="marquee-wrap mt-10" aria-hidden="true">
+    <div id="marqueeSection" class="marquee-wrap mt-6" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-item"><span class="marquee-dot"></span>WooCommerce Stores</span>
         <span class="marquee-item"><span class="marquee-dot"></span>Smart Product Filters</span>
@@ -147,65 +475,73 @@
       </div>
     </div>
 
-    <!-- WHAT'S INCLUDED -->
+    <!-- WHAT'S INCLUDED (Floating + 3D Tilt Spotlight Cards) -->
     <section class="reveal mt-16">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">What&rsquo;s Included in Your Store</h2>
-      <p class="text-stone-500 mt-2 max-w-2xl">Everything a serious online store needs from day one — no bloated themes, no unnecessary plugins.</p>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Custom Store Design</h3><p class="text-sm text-stone-500 mt-2">A clean, modern layout built around your brand and your products — not a copied template.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">WooCommerce Setup</h3><p class="text-sm text-stone-500 mt-2">Complete store configuration with variable products, categories and smart filters so customers find products fast.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Fast Mobile Checkout</h3><p class="text-sm text-stone-500 mt-2">Most buyers shop on phones. Your checkout is short, clear and fast on mobile, where orders are won or lost.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Payment Gateways</h3><p class="text-sm text-stone-500 mt-2">Cash on Delivery plus online payment gateways used in Pakistan, set up and tested before launch.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Speed Optimization</h3><p class="text-sm text-stone-500 mt-2">Caching, compression and clean code for sub-2-second loads — slow stores lose sales every day.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Basic On-Page SEO</h3><p class="text-sm text-stone-500 mt-2">Proper titles, descriptions and structure so Google can find and rank your store from the start.</p></div>
+      <p class="text-stone-600 mt-2 max-w-2xl">Everything a serious online store needs from day one — no bloated themes, no unnecessary plugins.</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Custom Store Design</h3><p class="text-sm text-stone-600 mt-2">A clean, modern layout built around your brand and your products — not a copied template.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">WooCommerce Setup</h3><p class="text-sm text-stone-600 mt-2">Complete store configuration with variable products, categories and smart filters so customers find products fast.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Fast Mobile Checkout</h3><p class="text-sm text-stone-600 mt-2">Most buyers shop on phones. Your checkout is short, clear and fast on mobile, where orders are won or lost.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Payment Gateways</h3><p class="text-sm text-stone-600 mt-2">Cash on Delivery plus online payment gateways used in Pakistan, set up and tested before launch.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Speed Optimization</h3><p class="text-sm text-stone-600 mt-2">Caching, compression and clean code for sub-2-second loads — slow stores lose sales every day.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Basic On-Page SEO</h3><p class="text-sm text-stone-600 mt-2">Proper titles, descriptions and structure so Google can find and rank your store from the start.</p></div></div></div>
       </div>
     </section>
 
-    <!-- PROBLEMS -->
-    <section class="reveal mt-16">
+    <!-- PROBLEMS (Floating + 3D Tilt Spotlight Cards) -->
+    <section class="reveal mt-20">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Problems This Solves</h2>
-      <div class="grid sm:grid-cols-2 gap-5 mt-8">
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Slow store, leaving visitors</h3><p class="text-sm text-stone-500 mt-2">Every extra second of load time costs you buyers. Your store is built and tuned for speed first.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Checkout drop-offs</h3><p class="text-sm text-stone-500 mt-2">A long, confusing checkout kills orders. A short mobile-first checkout keeps buyers moving to payment.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">Messy product pages</h3><p class="text-sm text-stone-500 mt-2">Clean product pages with filters, clear prices and clear options turn browsing into buying.</p></div>
-        <div class="interactive-card p-6"><h3 class="font-bold text-stone-900">No online payments</h3><p class="text-sm text-stone-500 mt-2">COD plus online gateways means customers pay how they want — and you miss fewer sales.</p></div>
+      <div class="grid sm:grid-cols-2 gap-6 mt-8">
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Slow store, leaving visitors</h3><p class="text-sm text-stone-600 mt-2">Every extra second of load time costs you buyers. Your store is built and tuned for speed first.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Checkout drop-offs</h3><p class="text-sm text-stone-600 mt-2">A long, confusing checkout kills orders. A short mobile-first checkout keeps buyers moving to payment.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">Messy product pages</h3><p class="text-sm text-stone-600 mt-2">Clean product pages with filters, clear prices and clear options turn browsing into buying.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-bold text-stone-900">No online payments</h3><p class="text-sm text-stone-600 mt-2">COD plus online gateways means customers pay how they want — and you miss fewer sales.</p></div></div></div>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="reveal mt-16">
+    <!-- PROCESS (Floating + 3D Tilt Spotlight Cards) -->
+    <section class="reveal mt-20">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">My Process — 4 Simple Steps</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
-        <div class="interactive-card p-6"><div class="font-display text-amber-600 font-bold text-xl">01</div><h3 class="font-bold text-stone-900 mt-2">Discover</h3><p class="text-sm text-stone-500 mt-2">We discuss your products, customers and goals, and fix the scope and timeline upfront.</p></div>
-        <div class="interactive-card p-6"><div class="font-display text-amber-600 font-bold text-xl">02</div><h3 class="font-bold text-stone-900 mt-2">Design</h3><p class="text-sm text-stone-500 mt-2">You see the look and layout of your store before building starts — no surprises later.</p></div>
-        <div class="interactive-card p-6"><div class="font-display text-amber-600 font-bold text-xl">03</div><h3 class="font-bold text-stone-900 mt-2">Build</h3><p class="text-sm text-stone-500 mt-2">WooCommerce setup, products, filters, payments and full testing on mobile and desktop.</p></div>
-        <div class="interactive-card p-6"><div class="font-display text-amber-600 font-bold text-xl">04</div><h3 class="font-bold text-stone-900 mt-2">Launch &amp; Support</h3><p class="text-sm text-stone-500 mt-2">Your store goes live, and custom packages include 30 days of priority support after launch.</p></div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-amber-600 font-bold text-xl">01</div><h3 class="font-bold text-stone-900 mt-2">Discover</h3><p class="text-sm text-stone-600 mt-2">We discuss your products, customers and goals, and fix the scope and timeline upfront.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-amber-600 font-bold text-xl">02</div><h3 class="font-bold text-stone-900 mt-2">Design</h3><p class="text-sm text-stone-600 mt-2">You see the look and layout of your store before building starts — no surprises later.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-amber-600 font-bold text-xl">03</div><h3 class="font-bold text-stone-900 mt-2">Build</h3><p class="text-sm text-stone-600 mt-2">WooCommerce setup, products, filters, payments and full testing on mobile and desktop.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-amber-600 font-bold text-xl">04</div><h3 class="font-bold text-stone-900 mt-2">Launch &amp; Support</h3><p class="text-sm text-stone-600 mt-2">Your store goes live, and custom packages include 30 days of priority support after launch.</p></div></div></div>
       </div>
     </section>
 
     <!-- RECENT WORK -->
-    <section class="reveal mt-16">
+    <section class="reveal mt-20">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Recent Work — ShoeHub</h2>
-      <div class="interactive-card p-7 mt-6">
-        <p class="text-stone-600 leading-relaxed">ShoeHub&rsquo;s WooCommerce store was built from scratch with fast product filtering and a mobile checkout designed for phone shoppers. Filters and mobile checkout boosted orders immediately — in the client&rsquo;s own words, shared on my portfolio.</p>
-        <a href="index.html#works" class="btn-primary mt-6">See More Projects</a>
+      <div class="cap-float-wrap mt-6">
+        <div class="tilt-card p-7">
+          <div class="tilt-depth">
+            <p class="text-stone-600 leading-relaxed">ShoeHub&rsquo;s WooCommerce store was built from scratch with fast product filtering and a mobile checkout designed for phone shoppers. Filters and mobile checkout boosted orders immediately — in the client&rsquo;s own words, shared on my portfolio.</p>
+            <a href="index.html#works" class="btn-primary mt-6"><span>See More Projects</span><span>&rarr;</span></a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- PRICING TEASER -->
-    <section class="reveal mt-16">
+    <section class="reveal mt-20">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Pricing — WooCommerce Pro</h2>
-      <div class="interactive-card p-7 mt-6 flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
-        <div>
-          <div class="font-display text-3xl font-bold text-stone-900">Rs. 35,000</div>
-          <p class="text-sm text-stone-500 mt-2 max-w-md">Complete WooCommerce store: variable products &amp; filters, COD &amp; online payments, speed &amp; checkout polish.</p>
+      <div class="cap-float-wrap mt-6">
+        <div class="tilt-card p-7">
+          <div class="tilt-depth flex flex-col sm:flex-row sm:items-center gap-6 justify-between">
+            <div>
+              <div class="font-display text-3xl font-bold text-stone-900">Rs. 35,000</div>
+              <p class="text-sm text-stone-600 mt-2 max-w-md">Complete WooCommerce store: variable products &amp; filters, COD &amp; online payments, speed &amp; checkout polish.</p>
+            </div>
+            <a href="index.html#pricing" class="btn-dark shrink-0"><span>See All Packages</span></a>
+          </div>
         </div>
-        <a href="index.html#pricing" class="btn-dark shrink-0">See All Packages</a>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="reveal mt-16">
+    <section class="reveal mt-20">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900">Common Questions</h2>
       <div class="space-y-4 mt-8">
         <details class="faq"><summary>How long does an ecommerce website take?</summary><p>A standard WooCommerce store usually takes 7 to 14 days, depending on the number of products and features. You get a clear timeline before work starts.</p></details>
@@ -217,27 +553,173 @@
     </section>
 
     <!-- FINAL CTA -->
-    <section class="cta-float mt-16 text-center bg-stone-900 rounded-3xl p-10">
+    <section class="reveal cta-float mt-20 text-center bg-stone-900 rounded-3xl p-10">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready to Sell Online?</h2>
       <p class="text-stone-300 mt-3 max-w-xl mx-auto">Tell me about your products and I will reply with a clear plan, timeline and quote — no obligation.</p>
       <div class="mt-7 flex flex-wrap gap-4 justify-center">
-        <a href="https://wa.me/923485814250" target="_blank" rel="noopener" class="btn-primary">Chat on WhatsApp</a>
-        <a href="index.html#contact" class="btn-dark" style="background:#f59e0b;color:#0f0e0d;">Contact Me</a>
+        <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <span>Chat on WhatsApp</span>
+          <span>&rarr;</span>
+        </a>
+        <a href="index.html#contact" class="btn-dark" style="background:#ffffff;color:#18181b;">
+          <span>Contact Me</span>
+        </a>
       </div>
     </section>
 
-    <footer class="mt-14 text-center text-sm text-stone-500">
-      <a href="index.html" class="font-display font-bold text-stone-900">ADIL <span class="text-amber-600">MEHAR</span></a>
-      <span class="mx-2">·</span> Web Developer &amp; WooCommerce Specialist
-      <span class="mx-2">·</span> <a href="index.html" class="hover:text-amber-600">Back to Portfolio</a>
+    <!-- 3D VISITING CARD FOOTER (Matched to Homepage) -->
+    <section class="pb-8 pt-12 reveal">
+      <div id="visitingCardFooter" class="visiting-card-footer max-w-4xl mx-auto relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center relative z-10">
+          <div class="md:col-span-5 space-y-2">
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">Adil <span class="text-amber-600">Mehar</span></h3>
+            <p class="text-sm text-amber-700 font-semibold">Web Developer &amp; WooCommerce Specialist</p>
+            <p class="text-xs text-stone-600 leading-relaxed pt-1">
+              Building high-converting WooCommerce stores, clinic portals, and custom interactive websites. Sambrial, Punjab, Pakistan.
+            </p>
+          </div>
+
+          <div class="md:col-span-4 space-y-2.5 text-xs sm:text-sm text-stone-700">
+            <a href="mailto:adilmehar265@gmail.com" class="visiting-footer-link items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
+              <span>adilmehar265@gmail.com</span>
+            </a>
+            <a href="https://wa.me/923485814250" target="_blank" rel="noopener noreferrer" class="visiting-footer-link items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.3 1.1-1.8 1.2-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-5-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.6.3.6.9 2.1 1 2.3.1.2.1.4 0 .6-.1.2-.2.3-.3.5-.2.2-.3.4-.5.5-.2.2-.3.4-.1.7.2.3.9 1.5 2 2.4 1.4 1.2 2.5 1.6 2.9 1.8.3.1.5.1.7-.1.2-.2.8-1 1-1.3.2-.3.5-.3.8-.2.3.1 2 .9 2.3 1.1.3.2.6.2.7.4.1.2.1.8-.1 1.4Z"/></svg>
+              <span>03485814250</span>
+            </a>
+            <a href="https://instagram.com/adilmehar99" target="_blank" rel="noopener noreferrer" class="visiting-footer-link items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.75 2.25a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg>
+              <span>@adilmehar99</span>
+            </a>
+            <a href="https://facebook.com/adilmehar78" target="_blank" rel="noopener noreferrer" class="visiting-footer-link items-center gap-2.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2Z"/></svg>
+              <span>@adilmehar78</span>
+            </a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-wrap md:flex-col md:items-end gap-2 text-xs">
+            <a href="index.html" class="px-3.5 py-1.5 rounded-lg bg-stone-900/5 text-stone-700 hover:bg-amber-400 hover:text-black font-semibold transition-all">Home</a>
+            <a href="index.html#works" class="px-3.5 py-1.5 rounded-lg bg-stone-900/5 text-stone-700 hover:bg-amber-400 hover:text-black font-semibold transition-all">Featured Projects</a>
+            <a href="index.html#services" class="px-3.5 py-1.5 rounded-lg bg-stone-900/5 text-stone-700 hover:bg-amber-400 hover:text-black font-semibold transition-all">Services</a>
+            <a href="index.html#pricing" class="px-3.5 py-1.5 rounded-lg bg-stone-900/5 text-stone-700 hover:bg-amber-400 hover:text-black font-semibold transition-all">Packages</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Multi-Dimensional Base Line Footer -->
+    <footer id="baseFooterBar" class="mb-4 py-4 px-6 rounded-2xl bg-[#1c1917] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-200 shadow-lg" style="transform-style: preserve-3d; transition: transform 0.25s ease;">
+      <div class="font-medium">&copy; 2026 <span class="text-amber-400 font-bold">Adil Mehar</span>. All Rights Reserved.</div>
+      <div class="text-stone-400">Crafted with Custom Code</div>
     </footer>
   </main>
 
   <script>
+    // 1. Spatial 3D Mouse Parallax + Smooth Scroll Depth Glide (Zero Distortion)
+    const heroCard = document.getElementById('heroCard');
+    const heroCardWrap = document.getElementById('heroCardWrap');
+    const marqueeSection = document.getElementById('marqueeSection');
+
+    if (heroCard) {
+      heroCard.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const nx = (x / rect.width) - 0.5;
+        const ny = (y / rect.height) - 0.5;
+
+        heroCard.style.setProperty('--hx', x + 'px');
+        heroCard.style.setProperty('--hy', y + 'px');
+
+        if (window.scrollY < 40) {
+          heroCard.style.transform = `perspective(1600px) rotateX(${(ny * -4.5).toFixed(2)}deg) rotateY(${(nx * 4.5).toFixed(2)}deg)`;
+        }
+      });
+
+      heroCard.addEventListener('mouseleave', () => {
+        if (window.scrollY < 40) {
+          heroCard.style.transform = 'perspective(1600px) rotateX(0deg) rotateY(0deg)';
+        }
+      });
+    }
+
+    function updateHeroScrollDepth() {
+      const y = window.scrollY;
+      const maxScroll = Math.max(window.innerHeight * 0.55, 340);
+      const p = Math.min(Math.max((y - 20) / maxScroll, 0), 1);
+
+      if (p > 0.005) {
+        heroCardWrap.style.animationPlayState = 'paused';
+        const scale = 1 - p * 0.045;
+        const ty = -p * 24;
+        const rx = -p * 5.5;
+        heroCard.style.transform = `perspective(1600px) translateY(${ty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        heroCard.style.opacity = Math.max(1 - p * 0.25, 0.75);
+        marqueeSection.style.transform = `scale(${0.95 + p * 0.05})`;
+      } else {
+        heroCardWrap.style.animationPlayState = 'running';
+        heroCard.style.transform = 'perspective(1600px) translateY(0) rotateX(0deg) scale(1)';
+        heroCard.style.opacity = '1';
+        marqueeSection.style.transform = 'scale(1)';
+      }
+    }
+    window.addEventListener('scroll', updateHeroScrollDepth, { passive: true });
+    updateHeroScrollDepth();
+
+    // 2. Hero KPI Counter Animation
+    document.querySelectorAll('.kpi-counter').forEach(el => {
+      const target = Number(el.dataset.target);
+      let cur = 0;
+      const step = Math.max(1, Math.ceil(target / 24));
+      const iv = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(iv); }
+        el.textContent = cur;
+      }, 32);
+    });
+
+    // 3. Global Fly-Up Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.12 });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Multi-Dimensional 3D Mouse Tilt + Spotlight on All Cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -12;
+        const ry = ((x / rect.width) - 0.5) * 12;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+
+    // 5. 3D Tilt on Visiting Card & Base Footer Bar
+    ['visitingCardFooter', 'baseFooterBar'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        const rx = (((e.clientY - r.top) / r.height) - 0.5) * -8;
+        const ry = (((e.clientX - r.left) / r.width) - 0.5) * 8;
+        el.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
   </script>
 </body>
 </html>
