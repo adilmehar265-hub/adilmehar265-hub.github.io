@@ -436,7 +436,17 @@
       </a>
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-700">
         <a href="index.html" class="hover:text-amber-600 transition-colors">Home</a>
-        <a href="ecommerce-website-design.html" class="hover:text-amber-600 transition-colors">Ecommerce</a>
+        <div class="relative group">
+          <button type="button" class="hover:text-amber-600 transition-colors flex items-center gap-1 cursor-pointer">Services
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </button>
+          <div class="absolute left-1/2 -translate-x-1/2 top-full pt-3 hidden group-hover:block">
+            <div class="bg-white rounded-2xl shadow-xl border border-stone-200/80 py-2 w-64 text-stone-700 overflow-hidden">
+              <a href="ecommerce-website-design.html" class="block px-5 py-2.5 hover:bg-amber-50 hover:text-amber-700 transition-colors">Ecommerce Website Design</a>
+              <a href="web-development.html" class="block px-5 py-2.5 hover:bg-amber-50 hover:text-amber-700 transition-colors">Web Development</a>
+            </div>
+          </div>
+        </div>
         <a href="index.html#pricing" class="hover:text-amber-600 transition-colors">Pricing</a>
         <a href="index.html#contact" class="hover:text-amber-600 transition-colors">Contact</a>
       </nav>
@@ -451,7 +461,11 @@
     </div>
     <div id="mobileMenu" class="hidden md:hidden bg-[#f6f4ef] px-6 py-4 space-y-3 text-sm text-stone-700">
       <a href="index.html" class="block hover:text-amber-600 mobile-link">Home</a>
-      <a href="ecommerce-website-design.html" class="block hover:text-amber-600 mobile-link">Ecommerce</a>
+      <div>
+        <div class="font-semibold text-stone-900">Services</div>
+        <a href="ecommerce-website-design.html" class="block pl-4 pt-2 hover:text-amber-600 mobile-link">Ecommerce Website Design</a>
+        <a href="web-development.html" class="block pl-4 pt-2 hover:text-amber-600 mobile-link">Web Development</a>
+      </div>
       <a href="index.html#pricing" class="block hover:text-amber-600 mobile-link">Pricing</a>
       <a href="index.html#contact" class="block hover:text-amber-600 mobile-link">Contact</a>
     </div>
