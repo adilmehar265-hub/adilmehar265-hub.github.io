@@ -461,20 +461,25 @@
 
   <main class="relative z-10 w-full px-4 sm:px-8 lg:px-14 xl:px-20 pt-24 pb-12">
 
-    <!-- HERO -->
-    <section class="pt-4 pb-10">
-      <div class="bg-white rounded-[2rem] shadow-xl border border-stone-200/70 px-7 py-12 sm:p-14 text-center relative overflow-hidden">
-        <span class="hero-anim-1 inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 text-xs font-bold tracking-wide uppercase">Custom Web Development</span>
-        <h1 class="hero-anim-2 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-6">Get a Website That Feels <span class="text-amber-600">Fast, Modern</span> and Made for You</h1>
-        <p class="hero-anim-3 text-stone-600 text-base sm:text-lg max-w-2xl mx-auto mt-5">A bespoke coded website, designed only for your business — no copied theme, no heavy plugins. It loads fast, moves beautifully, and turns your visitors into enquiries.</p>
-        <div class="hero-anim-4 flex flex-wrap items-center justify-center gap-4 mt-8">
-          <a href="index.html#contact" class="btn-primary px-7 py-3 rounded-full font-semibold text-sm">Get a Quote</a>
-          <a href="#packages" class="btn-dark px-7 py-3 rounded-full font-semibold text-sm">See Packages</a>
-        </div>
-        <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 mt-10 text-sm text-stone-500 font-medium">
-          <span><strong class="text-stone-900">40+</strong> websites delivered</span>
-          <span><strong class="text-stone-900">3+</strong> years of experience</span>
-          <span><strong class="text-stone-900">~2 weeks</strong> for a custom code project</span>
+    <!-- HERO (3D card, same system as Ecommerce page) -->
+    <section id="heroSection" class="pt-4 pb-8 hero-stage">
+      <div id="heroCardWrap" class="hero-card-wrap">
+        <div id="heroCard" class="hero-card p-7 sm:p-12 lg:p-14" style="background: linear-gradient(135deg, #fffdf4 0%, #f8ead0 52%, #f3d9a4 100%);">
+          <div class="hero-ambient-orb"></div>
+          <div class="relative z-10 text-center">
+            <span class="hero-anim-1 inline-block px-4 py-1.5 rounded-full bg-amber-500/15 text-amber-700 text-xs font-bold tracking-wide uppercase">Custom Web Development</span>
+            <h1 class="hero-anim-2 font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight mt-6">Get a Website That Feels <span class="text-amber-600">Fast, Modern</span> and Made for You</h1>
+            <p class="hero-anim-3 text-stone-600 text-base sm:text-lg max-w-2xl mx-auto mt-5">A bespoke coded website, designed only for your business — no copied theme, no heavy plugins. It loads fast, moves beautifully, and turns your visitors into enquiries.</p>
+            <div class="hero-anim-4 flex flex-wrap items-center justify-center gap-4 mt-8">
+              <a href="index.html#contact" class="btn-primary px-7 py-3 rounded-full font-semibold text-sm">Get a Quote</a>
+              <a href="#packages" class="btn-dark px-7 py-3 rounded-full font-semibold text-sm">See Packages</a>
+            </div>
+            <div class="hero-anim-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 mt-10 text-sm text-stone-500 font-medium">
+              <span><strong class="text-stone-900">40+</strong> websites delivered</span>
+              <span><strong class="text-stone-900">3+</strong> years of experience</span>
+              <span><strong class="text-stone-900">~2 weeks</strong> for a custom code project</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -486,12 +491,12 @@
         <p class="text-stone-600 mt-3">Everything is built for your business alone — nothing off the shelf, nothing borrowed from someone else's site.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">A Design That Is Only Yours</h3><p class="text-stone-600 text-sm mt-2">Your website will not look like your competitor's. Every section is designed around your brand, your colours and your customers.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">Fluid Animations</h3><p class="text-stone-600 text-sm mt-2">Smooth, lively movement across the page that makes your business feel premium and keeps visitors exploring for longer.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">Interactive Cards &amp; Sections</h3><p class="text-stone-600 text-sm mt-2">Cards and sections that respond to your visitor — hover, tilt and reveal effects that make your services easy and fun to browse.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">Crisp Typography</h3><p class="text-stone-600 text-sm mt-2">Clean, confident text that is easy to read on every screen, so your message lands in seconds, not minutes.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">Zero Theme Bloat</h3><p class="text-stone-600 text-sm mt-2">No heavy ready-made theme and no pile of plugins slowing you down. Only the code your website actually needs.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><h3 class="font-display font-bold text-lg text-stone-900">Perfect on Every Screen</h3><p class="text-stone-600 text-sm mt-2">Phone, tablet or desktop — your website looks sharp and works smoothly everywhere your customers find you.</p></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">A Design That Is Only Yours</h3><p class="text-stone-600 text-sm mt-2">Your website will not look like your competitor's. Every section is designed around your brand, your colours and your customers.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">Fluid Animations</h3><p class="text-stone-600 text-sm mt-2">Smooth, lively movement across the page that makes your business feel premium and keeps visitors exploring for longer.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">Interactive Cards &amp; Sections</h3><p class="text-stone-600 text-sm mt-2">Cards and sections that respond to your visitor — hover, tilt and reveal effects that make your services easy and fun to browse.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">Crisp Typography</h3><p class="text-stone-600 text-sm mt-2">Clean, confident text that is easy to read on every screen, so your message lands in seconds, not minutes.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">Zero Theme Bloat</h3><p class="text-stone-600 text-sm mt-2">No heavy ready-made theme and no pile of plugins slowing you down. Only the code your website actually needs.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><h3 class="font-display font-bold text-lg text-stone-900">Perfect on Every Screen</h3><p class="text-stone-600 text-sm mt-2">Phone, tablet or desktop — your website looks sharp and works smoothly everywhere your customers find you.</p></div></div></div>
       </div>
     </section>
 
@@ -535,10 +540,10 @@
         <p class="text-stone-600 mt-3">Four clear steps — and a custom code project is usually ready in about <strong class="text-stone-900">2 weeks</strong>.</p>
       </div>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><div class="font-display text-4xl font-bold text-amber-500">01</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Share Your Idea</h3><p class="text-stone-600 text-sm mt-2">Tell me about your business and what you want your website to do. You get a clear quote before anything starts.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><div class="font-display text-4xl font-bold text-amber-500">02</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Design</h3><p class="text-stone-600 text-sm mt-2">Your look is designed from scratch — layout, colours and typography made around your brand.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><div class="font-display text-4xl font-bold text-amber-500">03</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Custom Code &amp; Animation</h3><p class="text-stone-600 text-sm mt-2">Your design is hand-coded with fluid animations and interactive sections, exactly as planned.</p></div></div>
-        <div class="cap-float-wrap"><div class="bg-white rounded-3xl border border-stone-200/70 shadow-sm p-6 h-full reveal"><div class="font-display text-4xl font-bold text-amber-500">04</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Speed Polish &amp; Launch</h3><p class="text-stone-600 text-sm mt-2">Final speed checks, polish and launch — your website goes live, fast and ready for customers.</p></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-4xl font-bold text-amber-500">01</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Share Your Idea</h3><p class="text-stone-600 text-sm mt-2">Tell me about your business and what you want your website to do. You get a clear quote before anything starts.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-4xl font-bold text-amber-500">02</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Design</h3><p class="text-stone-600 text-sm mt-2">Your look is designed from scratch — layout, colours and typography made around your brand.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-4xl font-bold text-amber-500">03</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Custom Code &amp; Animation</h3><p class="text-stone-600 text-sm mt-2">Your design is hand-coded with fluid animations and interactive sections, exactly as planned.</p></div></div></div>
+        <div class="cap-float-wrap"><div class="tilt-card p-6"><div class="tilt-depth"><div class="font-display text-4xl font-bold text-amber-500">04</div><h3 class="font-display font-bold text-lg text-stone-900 mt-3">Speed Polish &amp; Launch</h3><p class="text-stone-600 text-sm mt-2">Final speed checks, polish and launch — your website goes live, fast and ready for customers.</p></div></div></div>
       </div>
     </section>
 
@@ -784,6 +789,41 @@
     }
   </script>
 
+  <script>
+    // Hero 3D tilt + cursor spotlight (same system as Ecommerce page)
+    const heroCard = document.getElementById('heroCard');
+    if (heroCard) {
+      heroCard.addEventListener('mousemove', (e) => {
+        const rect = heroCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        heroCard.style.setProperty('--hx', x + 'px');
+        heroCard.style.setProperty('--hy', y + 'px');
+        const nx = (x / rect.width) - 0.5;
+        const ny = (y / rect.height) - 0.5;
+        heroCard.style.transform = `perspective(1600px) rotateX(${(ny * -4.5).toFixed(2)}deg) rotateY(${(nx * 4.5).toFixed(2)}deg)`;
+      });
+      heroCard.addEventListener('mouseleave', () => {
+        heroCard.style.transform = 'perspective(1600px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+    // 3D tilt + cursor spotlight on cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - 0.5) * -12;
+        const ry = ((x / rect.width) - 0.5) * 12;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-8px) scale(1.02)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+  </script>
   <!-- Scroll to Top -->
   <button id="scrollTopBtn" type="button" aria-label="Scroll to top" class="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-amber-500 text-stone-950 shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-amber-400" style="animation: floatBtnA 3.6s ease-in-out infinite;">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
