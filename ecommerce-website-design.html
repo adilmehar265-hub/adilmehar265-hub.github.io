@@ -34,14 +34,24 @@
     .hero-card { animation: heroCardFloat 5.5s ease-in-out infinite; background: linear-gradient(135deg, #ffffff 0%, #f3ede2 58%, #eadfcd 100%); box-shadow: 0 28px 70px rgba(24,24,27,0.12); border-radius: 28px; }
     @keyframes floatTitle { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
     .hero-float-text { animation: floatTitle 4.2s ease-in-out infinite; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: #f59e0b; color: #0f0e0d; font-weight: 700; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; transition: transform 0.3s ease, background-color 0.3s ease; }
-    .btn-primary:hover { transform: translateY(-3px) scale(1.03); background: #fbbf24; }
-    .btn-dark { display: inline-flex; align-items: center; gap: 8px; background: #1c1917; color: #ffffff; font-weight: 600; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; transition: transform 0.3s ease, background-color 0.3s ease; }
-    .btn-dark:hover { transform: translateY(-3px) scale(1.03); background: #d97706; }
-    @keyframes btnFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
-    .btn-primary, .btn-dark { animation: btnFloat 3.2s ease-in-out infinite; }
-    .btn-dark { animation-delay: 0.7s; }
-    .btn-float { animation: btnFloat 3.2s ease-in-out infinite; animation-delay: 0.3s; }
+    @keyframes floatBtnA { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+    @keyframes floatBtnB { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+    .btn-primary { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; background: #f59e0b; color: #0f0e0d; font-weight: 700; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; animation: floatBtnA 3.6s ease-in-out infinite; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s ease; }
+    .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.45) 50%, transparent 75%); transform: translateX(-120%); transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .btn-primary:hover { animation-play-state: paused; transform: translateY(-5px) scale(1.04); background: #fbbf24; }
+    .btn-primary:hover::after { transform: translateX(120%); }
+    .btn-dark { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; background: #1c1917; color: #ffffff; font-weight: 600; border-radius: 10px; padding: 0.8rem 1.6rem; font-size: 0.875rem; animation: floatBtnB 4s ease-in-out infinite; transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), background-color 0.3s ease, color 0.3s ease; }
+    .btn-dark:hover { animation-play-state: paused; transform: translateY(-5px) scale(1.04); background: #d97706; color: #ffffff; }
+    .btn-float { animation: floatBtnA 3.6s ease-in-out infinite; }
+    @keyframes capFloat { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+    .interactive-card { animation: capFloat 4.2s ease-in-out infinite; }
+    .interactive-card:nth-child(2) { animation-delay: 0.45s; }
+    .interactive-card:nth-child(3) { animation-delay: 0.9s; }
+    .interactive-card:nth-child(4) { animation-delay: 1.35s; }
+    .interactive-card:nth-child(5) { animation-delay: 1.8s; }
+    .interactive-card:nth-child(6) { animation-delay: 2.25s; }
+    .interactive-card:hover { animation-play-state: paused; }
+    .cta-float { animation: heroCardFloat 5.5s ease-in-out infinite; }
     .reveal { opacity: 0; transform: translateY(48px) scale(0.98); transition: opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1); }
     .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
     .interactive-card { background: linear-gradient(160deg, #ffffff 0%, #faf7f2 100%); box-shadow: 0 14px 35px rgba(24,24,27,0.08); border-radius: 20px; transition: transform 0.35s ease, box-shadow 0.35s ease; }
@@ -207,7 +217,7 @@
     </section>
 
     <!-- FINAL CTA -->
-    <section class="reveal mt-16 text-center bg-stone-900 rounded-3xl p-10">
+    <section class="cta-float mt-16 text-center bg-stone-900 rounded-3xl p-10">
       <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ready to Sell Online?</h2>
       <p class="text-stone-300 mt-3 max-w-xl mx-auto">Tell me about your products and I will reply with a clear plan, timeline and quote — no obligation.</p>
       <div class="mt-7 flex flex-wrap gap-4 justify-center">
