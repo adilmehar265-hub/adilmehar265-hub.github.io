@@ -404,7 +404,13 @@
     .spot-panel > * { position: relative; z-index: 1; }
 
     /* Stronger spotlight for light panels */
-    .spot-strong::before { background: radial-gradient(460px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.32), transparent 70%); }
+    .spot-strong::before { background: radial-gradient(520px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.38), transparent 70%); }
+
+    /* Cursor glow inside individual boxes */
+    .glow-box { position: relative; overflow: hidden; --mx: 50%; --my: 50%; }
+    .glow-box::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(240px circle at var(--mx) var(--my), rgba(245, 158, 11, 0.30), transparent 70%); transition: opacity 0.3s ease; }
+    .glow-box:hover::after { opacity: 1; }
+    .glow-box > * { position: relative; z-index: 1; }
   </style>
 
   <script type="application/ld+json">
@@ -502,10 +508,10 @@
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-stone-900 text-center">Is Your Website Quietly Losing Visitors?</h2>
           <p class="text-stone-600 text-center max-w-2xl mx-auto mt-3">If any of these sound familiar, speed is the problem — and it is fixable.</p>
           <div class="grid sm:grid-cols-2 gap-5 mt-10">
-            <div class="flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Your pages take more than 3 seconds to open.</strong> Most visitors will not wait — they simply go back and choose someone else.</p></div>
-            <div class="flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">People land on your site and leave at once.</strong> A slow first screen kills interest before your offer is even seen.</p></div>
-            <div class="flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Your site feels heavy on phones.</strong> Most of your visitors are on mobile — if it drags there, it drags your business down.</p></div>
-            <div class="flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Google shows you below your competitors.</strong> Speed is part of how Google judges a website. A slow site starts the race behind.</p></div>
+            <div class="glow-box flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Your pages take more than 3 seconds to open.</strong> Most visitors will not wait — they simply go back and choose someone else.</p></div>
+            <div class="glow-box flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">People land on your site and leave at once.</strong> A slow first screen kills interest before your offer is even seen.</p></div>
+            <div class="glow-box flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Your site feels heavy on phones.</strong> Most of your visitors are on mobile — if it drags there, it drags your business down.</p></div>
+            <div class="glow-box flex gap-3.5 bg-stone-50 rounded-2xl p-5"><span class="text-amber-600 font-bold text-lg leading-none mt-0.5">&#10005;</span><p class="text-stone-700 text-sm sm:text-base"><strong class="text-stone-900">Google shows you below your competitors.</strong> Speed is part of how Google judges a website. A slow site starts the race behind.</p></div>
           </div>
         </div>
       </div>
@@ -826,6 +832,16 @@
       });
       card.addEventListener('mouseleave', () => {
         card.style.transform = 'translateY(0) rotateX(0deg) rotateY(0deg) scale(1)';
+      });
+    });
+  </script>
+  <script>
+    // Cursor glow inside checklist boxes
+    document.querySelectorAll('.glow-box').forEach(box => {
+      box.addEventListener('mousemove', (e) => {
+        const r = box.getBoundingClientRect();
+        box.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        box.style.setProperty('--my', (e.clientY - r.top) + 'px');
       });
     });
   </script>
